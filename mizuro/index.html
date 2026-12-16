@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#82c6fc">
+  <title>mizuro · Développeur &amp; vibe codeur chez VexLab</title>
+  <meta name="description" content="mizuro, développeur &amp; vibe codeur de la team VexLab. Pixel Art, Beat Maker, Pomodoro.">
+  <link rel="icon" type="image/png" href="assets/mizuro.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="folder" viewBox="0 0 20 18">
+      <path d="M1 1h7v1h2v2h8v1h1v11h-1v1H2v-1H1Z" fill="currentColor"/>
+      <path d="M3 3h4v1h2v2h8v1H3Z M3 9h14v6H3Z" fill="var(--button-bg)"/>
+    </symbol>
+    <symbol id="mail" viewBox="0 0 20 18"><path fill="currentColor" fill-rule="evenodd" d="M0 2h20v14H0zm2 3v9h16V5h-2v2h-2v2h-2v2H8V9H6V7H4V5zm3-1v1h2v2h2v2h2V7h2V5h2V4z"/></symbol>
+    <symbol id="moon" viewBox="0 0 20 20"><path fill="currentColor" fill-rule="evenodd" d="M8 1h5v2h-2v2H9v5h2v2h2v1h4v-2h2v4h-2v2h-2v2H6v-2H4v-2H2v-3H1V8h1V5h2V3h4zm0 3H5v2H4v2H3v4h1v2h2v2h2v1h6v-2h-3v-1H9v-2H7V5h1zM16 1h1v2h2v1h-2v2h-1V4h-2V3h2z"/></symbol>
+    <symbol id="sun" viewBox="0 0 20 20"><path fill="currentColor" fill-rule="evenodd" d="M9 0h2v3H9zm0 17h2v3H9zm8-8h3v2h-3zM0 9h3v2H0zm3-7h2v1h1v2H4V4H3zm12 0h2v2h-1v1h-2V3h1zM3 16h1v-1h2v2H5v1H3zm11-1h2v1h1v2h-2v-1h-1zM7 5h6v2h2v6h-2v2H7v-2H5V7h2zm1 2v1H7v4h1v1h4v-1h1V8h-1V7z"/></symbol>
+    <symbol id="grid" viewBox="0 0 18 18"><path fill="currentColor" d="M1 1h7v7H1zm9 0h7v7h-7zM1 10h7v7H1zm9 0h7v7h-7z"/></symbol>
+    <symbol id="list" viewBox="0 0 18 18"><path fill="currentColor" d="M0 2h3v3H0zm5 0h13v3H5zM0 8h3v3H0zm5 0h13v3H5zM0 14h3v3H0zm5 0h13v3H5z"/></symbol>
+    <symbol id="close" viewBox="0 0 16 16"><path fill="currentColor" d="M1 1h3v2h2v2h4V3h2V1h3v3h-2v2h-2v4h2v2h2v3h-3v-2h-2v-2H6v2H4v2H1v-3h2v-2h2V6H3V4H1z"/></symbol>
+    <symbol id="copy" viewBox="0 0 18 18"><path fill="currentColor" fill-rule="evenodd" d="M5 0h12v13h-3V3H5zM1 5h11v13H1zm2 2v9h7V7z"/></symbol>
+    <symbol id="open" viewBox="0 0 18 18"><path fill="currentColor" d="M7 1h4v6h6v4h-6v6H7v-6H1V7h6z"/></symbol>
+  </svg>
+  <main id="contenu">
+    <section class="hero" id="accueil" aria-labelledby="titre">
+      <div class="landscape" aria-hidden="true">
+        <div class="flock"><i></i><i></i><i></i></div>
+        <div class="flock far"><i></i><i></i></div>
+      </div>
+      <header class="top wrap">
+        <a class="brand" href="#accueil" aria-label="mizuro, accueil"><span class="avatar"><img src="assets/cat.png" alt=""></span>mizuro</a>
+        <nav aria-label="Navigation principale">
+          <a class="home" href="#accueil" aria-current="page">Accueil</a>
+          <a href="#projets">Projets</a>
+          <a href="#contact">Contact</a>
+          <button type="button" class="theme" aria-pressed="false" aria-label="Mode nuit" title="Mode nuit"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+        </nav>
+      </header>
+      <div class="intro wrap">
+        <h1 id="titre">mizuro</h1>
+        <p>Développeur &amp; vibe codeur<br>de la team <a href="../index.html">VexLab</a></p>
+        <div class="actions">
+          <a class="btn primary" href="#projets"><svg aria-hidden="true"><use href="#folder"/></svg>Voir les projets</a>
+          <a class="btn" href="#contact"><svg aria-hidden="true"><use href="#mail"/></svg>Me contacter</a>
+        </div>
+      </div>
+      <div class="mascot">
+        <img src="assets/cat.png" alt="Le chat de mizuro, gueule grande ouverte" width="136" height="146">
+        <img src="assets/bubble.png" alt="" class="heart" width="35" height="32">
+      </div>
+    </section>
+    <section class="work wrap" id="projets" aria-labelledby="work-title">
+      <div class="section-top">
+        <h2 id="work-title">Projets</h2>
+        <div class="switch" role="group" aria-label="Affichage des projets">
+          <button type="button" aria-label="Grille" title="Grille" aria-pressed="true" data-view="grid"><svg aria-hidden="true"><use href="#grid"/></svg></button>
+          <button type="button" aria-label="Liste" title="Liste" aria-pressed="false" data-view="list"><svg aria-hidden="true"><use href="#list"/></svg></button>
+        </div>
+      </div>
+      <div class="projects" data-mode="grid">
+        <button class="project" type="button" data-demo="pixel" aria-haspopup="dialog">
+          <img src="assets/pixel.png" width="192" height="104" alt="">
+          <span class="caption"><strong>Pixel Art</strong><small>Démo · Éditeur de sprites</small></span><svg aria-hidden="true"><use href="#open"/></svg>
+        </button>
+        <button class="project" type="button" data-demo="beat" aria-haspopup="dialog">
+          <img src="assets/beat.png" width="192" height="104" alt="">
+          <span class="caption"><strong>Beat Maker</strong><small>Démo · Séquenceur audio</small></span><svg aria-hidden="true"><use href="#open"/></svg>
+        </button>
+        <button class="project" type="button" data-demo="focus" aria-haspopup="dialog">
+          <img src="assets/focus.png" width="192" height="104" alt="">
+          <span class="caption"><strong>Pomodoro</strong><small>Démo · Minuteur</small></span><svg aria-hidden="true"><use href="#open"/></svg>
+        </button>
+      </div>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div><h2 id="contact-title">Contact</h2><p>Team <a href="../index.html">VexLab</a></p></div>
+        <div class="address">
+          <a href="mailto:liogan.vexlab@gmail.com?subject=Pour%20mizuro">liogan.vexlab@gmail.com</a>
+          <button type="button" aria-label="Copier l’adresse e-mail" title="Copier l’adresse e-mail" id="copy-mail"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+          <span role="status"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#accueil"><span class="avatar"><img src="assets/cat.png" alt=""></span>mizuro</a><a href="confidentialite.html">Politique de confidentialité</a><a href="cgu.html">CGU</a></footer>
+  <dialog aria-labelledby="demo-title">
+    <div class="dialog-top">
+      <h2 id="demo-title"></h2>
+      <button type="button" aria-label="Fermer" id="close-demo" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="demo"></div>
+  </dialog>
+  <template id="pixel">
+    <div class="palette" role="group" aria-label="Couleur"></div>
+    <div class="canvas-wrap">
+      <canvas width="16" height="16" tabindex="0" role="application" aria-label="Dessin 16 par 16. Flèches pour se déplacer, espace pour dessiner."></canvas>
+      <span class="cell" aria-hidden="true"></span>
+    </div>
+    <div class="tools">
+      <button type="button" class="btn" id="undo">Annuler</button><button type="button" class="btn" id="clear">Effacer</button>
+      <a class="btn primary" id="export" download="mizuro.png">PNG</a>
+    </div>
+  </template>
+  <template id="beat">
+    <div class="sequencer"></div>
+    <label class="tempo"><input type="range" min="60" max="180" value="108" aria-label="Tempo"><output>108 BPM</output></label>
+    <div class="tools"><button type="button" class="btn primary" id="play">Lecture</button><button type="button" class="btn" id="reset-beat">Effacer</button></div>
+    <p role="status"></p>
+  </template>
+  <template id="focus">
+    <div class="presets" role="group" aria-label="Durée">
+      <button type="button" data-duration="25" aria-pressed="true">Focus · 25 min</button>
+      <button type="button" data-duration="5" aria-pressed="false">Pause · 5 min</button>
+    </div>
+    <div class="clock" role="timer">25:00</div>
+    <div class="tools"><button type="button" class="btn primary" id="start">Démarrer</button><button type="button" class="btn" id="reset">Réinitialiser</button></div>
+    <p role="status"></p>
+  </template>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Le Jardin du Saule</title>
+  <meta name="description" content="Un jardin interactif, un miroir d’eau musical et un carnet du vivant.">
+  <meta name="theme-color" content="#f5f0df">
+  <link rel="icon" href="assets/brin.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="carnet.js"></script>
+  <script defer src="son.js"></script>
+  <script defer src="jardin.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="sprout" viewBox="0 0 32 32"><path d="M16 28v-8C16 9 23 6 29 5c.6 8-2.7 14-13 14C14 11 9 10 3 10 3 17 7 22 16 21M16 19l8-8M8 15l8 6M8 28q8-2 16 0"/></symbol>
+      <symbol id="music" viewBox="0 0 32 32"><path d="M12 20V8l14-4v12M12 11l14-4"/><ellipse cx="9" cy="20" rx="3.3" ry="2.6" transform="rotate(-20 9 20)"/><ellipse cx="23" cy="16" rx="3.3" ry="2.6" transform="rotate(-20 23 16)"/><path d="M3 26q3-2 6 0t6 0 6 0 7 0"/></symbol>
+      <symbol id="book" viewBox="0 0 32 32"><path d="M16 10C12 7 7 6 3 7v18c4-1 9 0 13 3 4-3 9-4 13-3V7c-5-1-10 1-13 3Zm0 0v18M7 12q3 0 5 1m-5 4q3 0 5 1m8-5q3-1 5-1m-5 6q3-1 5-1"/></symbol>
+      <symbol id="mute" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5ZM16 9l6 6m0-6-6 6"/></symbol>
+      <symbol id="sound" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5ZM15 8c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M4 15.5V20h4.5M20 15.5V20h-4.5"/></symbol>
+      <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></symbol>
+      <symbol id="question" viewBox="0 0 24 24"><path d="M7.5 8a4.5 4.5 0 0 1 9-.1c0 3.8-4.5 3.4-4.5 7m0 4h.01" stroke-width="2.2"/></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m-14 0L19 5"/></symbol>
+      <symbol id="undo" viewBox="0 0 24 24"><path d="M8 4 2 10l6 6M2 10h11q8 0 8 10"/></symbol>
+      <symbol id="again" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 5M4 5v6h6"/></symbol>
+      <symbol id="drop" viewBox="0 0 24 24"><path d="M12 2c-2 4-7 9-7 13a7 7 0 1 0 14 0c0-4-5-9-7-13zm-3 13q0 3 3 3"/></symbol>
+    </defs>
+  </svg>
+  <main id="scene" data-view="home">
+    <picture class="scenery">
+      <source media="(max-aspect-ratio: 9/10)" srcset="assets/portrait.png">
+      <img src="assets/saule.png" alt="Un saule pleureur au bord d’un miroir d’eau, entouré de fougères et de passerelles en béton.">
+    </picture>
+    <div class="mist"></div>
+    <div id="garden" aria-hidden="true"></div>
+    <div id="light" aria-hidden="true"></div>
+    <div id="ripples" aria-hidden="true"></div>
+    <div class="utilities">
+      <button class="round" id="ambient" aria-label="Ambiance sonore" title="Activer l’ambiance sonore" aria-pressed="false"><svg><use href="#mute"/></svg></button>
+      <button class="round" id="full" aria-label="Plein écran" title="Plein écran"><svg><use href="#expand"/></svg></button>
+      <button class="round" id="help" aria-label="Guide du jardin" title="Guide du jardin"><svg><use href="#question"/></svg></button>
+    </div>
+    <section class="intro" aria-label="Accueil">
+      <h1>Le Jardin<br><em>du Saule</em></h1>
+      <div class="ornament" aria-hidden="true"><i></i><svg viewBox="0 0 74 28"><path d="M3 20Q30 7 70 15M10 17Q21 2 32 4Q22 14 10 17M25 14Q41 13 49 23Q36 23 25 14M39 12Q48 3 61 5Q50 13 39 12M53 14Q64 12 72 19Q62 20 53 14"/></svg><i></i></div>
+      <nav aria-label="Activités">
+        <button data-go="plant"><svg><use href="#sprout"/></svg>Mon jardin<svg><use href="#next"/></svg></button>
+        <button data-go="play"><svg><use href="#music"/></svg>Mélodies d’eau<svg><use href="#next"/></svg></button>
+        <button data-go="read"><svg><use href="#book"/></svg>Carnet du vivant<svg><use href="#next"/></svg></button>
+      </nav>
+    </section>
+    <button id="cat" aria-label="Caresser Mousse, le chat" title="Caresser Mousse">
+      <svg viewBox="0 0 212 174" class="mousse" aria-hidden="true">
+        <defs>
+          <linearGradient id="fur" x1="0" x2="1" y1="0" y2=".6"><stop stop-color="#635d4c"/><stop offset=".19" stop-color="#343936"/><stop offset=".64" stop-color="#232a29"/><stop offset="1" stop-color="#121d1d"/></linearGradient>
+          <linearGradient id="bib" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#fff5db"/><stop offset="1" stop-color="#bdbba9"/></linearGradient>
+        </defs>
+        <ellipse fill="#373a2777" cx="105" cy="155" rx="85" ry="8" transform="rotate(4 105 155)"/>
+        <g class="cat-body">
+          <path class="tail" d="M111 142C137 158 170 160 185 147S211 141 201 131" stroke="#1b2323" stroke-width="14" stroke-linecap="round" fill="none"/>
+          <path d="M59 66Q85 51 98 68C102 81 118 91 126 116Q141 154 112 155L57 153Q38 144 47 119L41 124L44 108L40 112Q39 91 59 66" fill="url(#fur)"/>
+          <path d="M47 80L40 101L44 98L45 115L49 109Q46 121 51 140L56 148L69 147Q65 140 70 122L79 95L70 99L79 84L65 90L61 80Z" fill="url(#bib)"/>
+          <path d="M66 110L62 142Q57 147 61 153H80L79 144L86 112M56 119L47 144Q39 146 41 152H55L61 140" fill="url(#fur)"/>
+          <path d="M60 147Q59 152 63 153H79Q80 146 73 145L70 146L69 144ZM43 145Q38 148 41 152H54Q58 150 55 146L50 144Z" fill="url(#bib)"/>
+          <path d="M108 117Q91 112 87 132Q85 144 97 147L84 149L82 155H107Z" fill="#192220"/>
+          <path d="M92 79C105 95 129 105 129 133M85 114Q94 105 106 111" fill="none" stroke="#5a5947" stroke-width="1.7"/>
+          <path d="M46 76Q66 90 98 73L96 80Q68 97 47 82" fill="#b84e2a"/>
+          <circle cx="60" cy="90" r="5.6" fill="#d4a547"/><circle cx="58.7" cy="88.5" r="2" fill="#fae9a1"/>
+          <g class="cat-head">
+            <path d="M32 43Q29 28 34 10L50 25Q64 21 78 25L101 8Q104 28 97 44Q104 61 88 74L91 75L83 76Q64 86 43 75L36 71L39 70Q22 64 32 43" fill="url(#fur)" stroke="#242624" stroke-width="1.4"/>
+            <path d="M34 38L36 17L46 29ZM82 29L98 14L94 36Z" fill="#9d715d"/>
+            <path d="M34 47Q35 36 42 32L39 36L48 31L53 28Q33 28 34 47" fill="#8a805e"/>
+            <path d="M54 46Q56 59 45 63L41 62Q41 74 55 78L68 76L74 68Q60 67 54 46" fill="url(#bib)"/>
+            <g class="eyes"><ellipse cx="42" cy="53" rx="5.7" ry="6.8" fill="#d8c566"/><ellipse cx="73" cy="52" rx="6.3" ry="7.1" fill="#d8c566"/>
+            <g fill="#151c19"><ellipse cx="40.6" cy="53" rx="2.9" ry="6"/><ellipse cx="71.5" cy="52" rx="3.2" ry="6"/></g><g fill="#fff5cb"><circle cx="39" cy="50" r="1.4"/><circle cx="70" cy="49" r="1.6"/></g></g>
+            <path class="closed" d="M36 55q6-7 12-1M66 54q6-8 13-1" stroke="#efda91" stroke-width="2.4" fill="none"/>
+            <path d="M50 63L59 62L55 67Z" fill="#7e5141"/>
+            <path d="M55 66Q54 71 50 70M55 67Q58 71 62 69" fill="none" stroke="#342d2a" stroke-width="1.25"/>
+            <path d="M45 64Q23 58 16 60M44 67Q25 67 18 72M69 64Q90 57 107 60M69 67Q92 65 103 72" fill="none" stroke="#f8efcd" stroke-width="1"/>
+          </g>
+        </g>
+      </svg>
+      <span class="love" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21C9 18 1 13 1 7a5.8 5.8 0 0 1 11-2 5.8 5.8 0 0 1 11 2c0 6-8 11-11 14Z"/></svg></span>
+    </button>
+    <section id="plant" class="page" hidden>
+      <button class="back"><svg><use href="#back"/></svg>Retour</button>
+      <h2 tabindex="-1">Mon jardin</h2>
+      <p class="instruction">Choisis une plante, puis touche l’eau.</p>
+      <div class="seeds" role="group" aria-label="Plantes aquatiques"></div>
+      <div class="controls"><button id="undoPlant"><svg><use href="#undo"/></svg>Annuler</button><button id="erase" aria-pressed="false">Retirer</button></div>
+      <p id="gardenTip" role="status"></p>
+    </section>
+    <section id="play" class="page" hidden>
+      <button class="back"><svg><use href="#back"/></svg>Retour</button>
+      <h2 tabindex="-1">Mélodies d’eau</h2>
+      <p class="instruction" id="cue" role="status">Joue librement sur les cinq nénuphars ou reproduis une mélodie de mémoire.</p>
+      <div class="controls"><button class="fill" id="challenge">Jouer de mémoire</button><button id="repeat" hidden><svg><use href="#again"/></svg>Réécouter</button></div>
+      <button id="free" hidden>Revenir au jeu libre</button>
+    </section>
+    <button id="pool" aria-label="Faire des ronds dans l’eau"><i id="target"></i></button>
+    <div id="keys" hidden></div>
+    <div id="message" role="status"></div>
+  </main>
+  <dialog id="journal" aria-labelledby="fact-title">
+    <button class="dismiss" aria-label="Fermer"><svg><use href="#close"/></svg></button>
+    <span class="book-name"><svg><use href="#book"/></svg>Carnet du vivant</span>
+    <article aria-live="polite">
+      <span id="category"></span>
+      <h2 id="fact-title"></h2>
+      <p id="story"></p>
+      <a target="_blank" rel="noopener noreferrer" id="source"></a>
+    </article>
+    <div class="controls"><button id="previous" aria-label="Anecdote précédente"><svg><use href="#back"/></svg></button><button id="another" class="fill">Autre anecdote</button></div>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <button class="dismiss" aria-label="Fermer"><svg><use href="#close"/></svg></button>
+    <h2 id="guide-title">Au fil de l’eau</h2>
+    <p><b>Mon jardin.</b> Choisis une plante et touche le bassin. Tes plantations restent dans ce navigateur si le stockage local est disponible.</p>
+    <p><b>Mélodies d’eau.</b> Touche les nénuphars ou utilise les touches 1 à 5. En mode mémoire, rejoue les notes dans l’ordre où elles s’illuminent.</p>
+    <p><b>Carnet du vivant.</b> Chaque anecdote est accompagnée de sa source.</p>
+    <p><b>Mousse.</b> Le petit chat sur la pierre aime les caresses.</p>
+    <p class="keyboard">Pour planter au clavier, place le focus sur le bassin, déplace le repère avec les flèches et appuie sur Entrée. Échap ramène à l’accueil.</p>
+    <footer><a href="confidentialite.html">Confidentialité</a><a href="cgu.html">CGU</a></footer>
+  </dialog>
+</body>
+</html>

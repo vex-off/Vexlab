@@ -1,0 +1,208 @@
+[
+  {
+    "id": "astra",
+    "name": "Astra OS",
+    "category": "Système",
+    "status": "En conception",
+    "platform": "PC · Linux",
+    "by": "vex",
+    "summary": "Un système Linux pour les PC fixes et portables, pensé pour les premiers pas sur Linux.",
+    "detail": "Astra OS est en phase de conception. Les premières décisions portent sur une installation simple, un bureau personnalisable et le contrôle des données personnelles. Il n’y a pas encore de version installable.",
+    "link": "https://vexlab-off.github.io/astra-os-site/",
+    "art": "astra",
+    "cover": "",
+    "posts": [
+      {
+        "date": "2026-12-14",
+        "title": "Les bases d’Astra OS",
+        "body": "Le premier chapitre définit le public et les priorités du système. Astra vise les ordinateurs de bureau et les portables, y compris ceux des personnes qui découvrent Linux. Le site du projet rassemble ces choix et les questions encore ouvertes."
+      }
+    ]
+  },
+  {
+    "id": "meridian",
+    "name": "Meridian",
+    "category": "Expérience",
+    "status": "Prototype",
+    "platform": "Vex OS",
+    "by": "vex",
+    "summary": "Une horloge à trois anneaux pour les écrans de veille de Vex OS.",
+    "detail": "Le cercle extérieur suit les 24 heures de la journée. Les deux autres suivent les minutes et les secondes. Le cadran utilise l’heure locale et la version de bureau s’efface au premier geste.",
+    "link": "",
+    "art": "meridian",
+    "cover": "",
+    "posts": []
+  },
+  {
+    "id": "jardin",
+    "name": "Le Jardin du Saule",
+    "category": "Web",
+    "status": "Jouable",
+    "platform": "Navigateur",
+    "by": "VexLab",
+    "summary": "Un jardin aquatique à composer sous un saule pleureur.",
+    "detail": "Plante des lotus et des roseaux, rejoue une mélodie sur cinq nénuphars ou ouvre le carnet du vivant. Les plantations restent dans le navigateur. Mousse attend sur la rive.",
+    "link": "",
+    "art": "jardin",
+    "cover": "",
+    "posts": [
+      {
+        "date": "2026-12-16",
+        "title": "Cinq notes sur l’eau",
+        "body": "Les nénuphars du bassin jouent do, ré, mi, sol et la. En mode mémoire, une note vient prolonger la séquence à chaque manche. Les feuilles s’éclairent aussi pour pouvoir suivre la mélodie sans le son."
+      }
+    ]
+  },
+  {
+    "id": "flair",
+    "name": "Suite flair",
+    "category": "Application",
+    "status": "Disponible",
+    "platform": "Arch Linux",
+    "by": "vex",
+    "summary": "Les fichiers, le code et le Web dans une même suite pour Arch Linux.",
+    "detail": "La suite réunit le gestionnaire de fichiers flair, l’éditeur Flair Code et le navigateur Onde. Les trois applications partagent les mêmes réglages d’apparence. Le site de la suite détaille les paquets disponibles.",
+    "link": "https://vexlab-off.github.io/suite-flair/",
+    "art": "flair",
+    "cover": "",
+    "posts": []
+  },
+  {
+    "id": "vex-os",
+    "name": "Vex OS",
+    "category": "Système",
+    "status": "En développement",
+    "platform": "Arch Linux · Hyprland",
+    "by": "vex",
+    "summary": "Le bureau Linux de vex, construit sur Arch Linux et Hyprland.",
+    "detail": "Vex OS rassemble les réglages du bureau, le lanceur d’applications, les fenêtres et les outils du quotidien. Il sert aussi de terrain d’essai aux applications du studio.",
+    "link": "",
+    "art": "vex-os",
+    "cover": "",
+    "posts": []
+  },
+  {
+    "id": "onde",
+    "name": "Onde",
+    "category": "Application",
+    "status": "Disponible",
+    "platform": "Arch Linux · Rust",
+    "by": "vex",
+    "summary": "Le navigateur de la suite flair.",
+    "detail": "Onde remplace Flair Web dans la suite. Il se distribue sous forme de paquet pour Arch Linux. Le code du navigateur reste privé.",
+    "link": "https://vexlab-off.github.io/suite-flair/#installation",
+    "art": "onde",
+    "cover": "",
+    "posts": [
+      {
+        "date": "2026-11-17",
+        "title": "Onde arrive dans la suite flair",
+        "body": "Le paquet de la suite installe désormais Onde à la place de Flair Web. Le gestionnaire de fichiers et l’éditeur restent dans la même installation."
+      }
+    ]
+  },
+  {
+    "id": "vex-code",
+    "name": "Vex Code",
+    "category": "Application",
+    "status": "En développement",
+    "platform": "Linux · Electron",
+    "by": "vex",
+    "summary": "Un éditeur de code avec un terminal intégré.",
+    "detail": "Vex Code succède à Flair Code. La nouvelle version utilise l’éditeur Monaco et un terminal xterm.js dans une interface Electron.",
+    "link": "",
+    "art": "vex-code",
+    "cover": "",
+    "posts": [
+      {
+        "date": "2026-12-04",
+        "title": "De Flair Code à Vex Code",
+        "body": "La nouvelle version de l’éditeur est repartie de zéro. Monaco prend en charge le code et xterm.js le terminal. La version d’origine reste identifiable sous son nom de Flair Code dans la suite flair."
+      }
+    ]
+  },
+  {
+    "id": "ellipse",
+    "name": "Ellipse",
+    "category": "Jeu",
+    "status": "Prototype",
+    "platform": "Godot · PC et Android",
+    "by": "vex",
+    "summary": "Un jeu de plateforme et de réflexion où les phrases portent le personnage.",
+    "detail": "Dans les pages d’un livre, un personnage inachevé progresse de ligne en ligne. L’encre tracée à la plume sèche pour former des plateformes. Le projet a d’abord porté le nom de Palimpseste.",
+    "link": "",
+    "art": "ellipse",
+    "cover": "",
+    "posts": []
+  },
+  {
+    "id": "pixel",
+    "name": "Pixel Art",
+    "category": "Web",
+    "status": "Démo",
+    "platform": "Navigateur",
+    "by": "mizuro",
+    "summary": "Un éditeur de sprites sur une grille de 16 pixels de côté.",
+    "detail": "La palette, la gomme et l’annulation servent à dessiner case par case. Le résultat peut être exporté en PNG. Cette démo fait partie du portfolio de mizuro.",
+    "link": "",
+    "art": "pixel",
+    "cover": "",
+    "posts": []
+  },
+  {
+    "id": "beat",
+    "name": "Beat Maker",
+    "category": "Web",
+    "status": "Démo",
+    "platform": "Navigateur · Web Audio",
+    "by": "mizuro",
+    "summary": "Un séquenceur pour construire une boucle rythmique.",
+    "detail": "Active les temps de chaque piste, règle le tempo et lance la lecture. Le navigateur produit les sons à la demande. Cette démo fait partie du portfolio de mizuro.",
+    "link": "",
+    "art": "beat",
+    "cover": "",
+    "posts": []
+  },
+  {
+    "id": "focus",
+    "name": "Pomodoro",
+    "category": "Web",
+    "status": "Démo",
+    "platform": "Navigateur",
+    "by": "mizuro",
+    "summary": "Un minuteur pour alterner concentration et pause.",
+    "detail": "Le minuteur propose une session de 25 minutes et une pause de 5 minutes. Les deux durées se lancent depuis le portfolio de mizuro.",
+    "link": "",
+    "art": "focus",
+    "cover": "",
+    "posts": []
+  },
+  {
+    "id": "atelier",
+    "name": "Le bureau de vex",
+    "category": "Web",
+    "status": "Disponible",
+    "platform": "Navigateur · Blender",
+    "by": "vex",
+    "summary": "Un ordinateur rétro en 3D qui ouvre le portfolio de vex.",
+    "detail": "Un clic sur l’écran ouvre le bureau interactif. Les dossiers présentent Astra OS, la suite flair et Meridian. Le boîtier, le clavier et la souris ont été modélisés dans Blender.",
+    "link": "https://vexlab-off.github.io/vexdev/",
+    "art": "atelier",
+    "cover": "",
+    "posts": []
+  },
+  {
+    "id": "mizuro",
+    "name": "Le monde de mizuro",
+    "category": "Web",
+    "status": "Disponible",
+    "platform": "Navigateur · Pixel art",
+    "by": "mizuro",
+    "summary": "Un paysage en pixel art qui passe du jour à la nuit.",
+    "detail": "Le portfolio de mizuro réunit trois expériences interactives. Les oiseaux traversent le paysage derrière le chat, de jour comme de nuit.",
+    "link": "",
+    "art": "mizuro",
+    "cover": "",
+    "posts": []
+  }
+]

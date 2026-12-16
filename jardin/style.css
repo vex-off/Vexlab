@@ -1,0 +1,239 @@
+@font-face{font-family:Garamond;src:url(assets/garamond.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Garamond;src:url(assets/italique.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/inter.woff2) format("woff2");font-display:swap}
+:root{
+  --ink:#213b2d;
+  --olive:#536533;
+  --paper:#fffaec;
+  --hair:1px solid #57613363;
+  --serif:Garamond,Georgia,serif;
+  --text:clamp(15px,1.15vw,19px);
+  color:var(--ink);
+  font:var(--text)/1.5 Inter,Arial,sans-serif;
+  background:#f7f1df;
+}
+*{box-sizing:border-box}
+[hidden],.defs{display:none!important}
+body,h1,h2,p{margin:0}
+button,a{-webkit-tap-highlight-color:transparent;color:inherit;touch-action:manipulation}
+button{border:0;border-radius:0;background:none;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:.55em;font:inherit}
+button:disabled{opacity:.52;cursor:default}
+button:focus-visible,a:focus-visible{outline:2px solid #264a36;outline-offset:3px;box-shadow:0 0 0 5px #fffbea}
+h2:focus{outline:none}
+svg{width:1.35em;height:1.35em;display:block;flex:none}
+button svg:not(.mousse,.botanical,.pad,.love svg),.book-name svg{
+  stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;
+}
+#scene{position:relative;isolation:isolate;width:100%;height:100vh;height:100dvh;overflow:hidden;user-select:none;--water-y:70%;--tray:23vw;--edge:6.25vw}
+.scenery,.mist,#light,#ripples{position:absolute;inset:0;pointer-events:none}
+.scenery img{width:100%;height:100%;display:block}
+.mist{background:radial-gradient(ellipse 32% 30% at 11% 52%,#fff8e9a1,transparent 90%)}
+#scene:not([data-view=home]) .mist{background:radial-gradient(ellipse 40% 42% at 7% 36%,#fff9eba6 25%,#fff7e2ae 60%,transparent 93%)}
+.utilities{position:absolute;z-index:5;right:max(3.4vw,env(safe-area-inset-right));top:max(4.5%,env(safe-area-inset-top));display:flex;gap:clamp(9px,.85vw,16px)}
+.round{width:clamp(42px,3.2vw,56px);aspect-ratio:1;border-radius:50%;background:#fffaedec;color:#293d2b;box-shadow:0 2px 6px #151e1124;transition:background .18s,color .18s}
+.round svg{width:47%;height:47%}
+.round[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.intro,.page{position:absolute;left:var(--edge);top:11.5%;width:var(--tray);z-index:3}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:.91}
+h1{font-size:min(7vw,12.8vh);text-align:center;letter-spacing:-.052em;white-space:nowrap;margin-inline:-.35em}
+h1 em{color:var(--olive);letter-spacing:-.048em}
+.ornament{display:flex;align-items:center;justify-content:center;gap:5%;margin:3.25vh auto 1.7vh;width:93%;color:#69773b}
+.ornament svg{width:min(4.35vw,8vh);height:auto;fill:currentColor;stroke:currentColor;stroke-width:.7}
+.ornament i{flex:1;height:1px;background:linear-gradient(to right,#65733c20,#65733c9c)}
+.ornament i:last-child{transform:rotate(180deg)}
+nav{width:95%;margin:auto}
+nav button{
+  white-space:nowrap;font:400 min(2.04vw,3.75vh)/1 var(--serif);letter-spacing:-.019em;
+  width:100%;height:max(43px,min(4.35vw,7.65vh));gap:.68em;padding:0 .25em;
+}
+nav button+button{border-top:var(--hair)}
+nav button svg:first-child{width:1em;height:1em;color:var(--olive)}
+nav button svg:last-child{width:.56em;height:.56em;margin-left:auto;transition:transform .2s}
+@media (hover:hover){
+  .round:hover{background:#fffdf5;box-shadow:0 0 0 2px #fffbeea3;color:var(--ink)}
+  nav button:hover{color:#697232}
+  nav button:hover svg:last-child{transform:translateX(.24em)}
+  .controls button:enabled:hover,.seeds button:hover{background:#dee5be;color:var(--ink)}
+  .back:hover,#free:hover,.dismiss:hover{color:#697232}
+  #cat:hover .cat-head{transform:rotate(-8deg)}
+}
+#cat{
+  --cat-width:min(10.3vw,19vh);
+  position:absolute;left:79.7%;top:76.7%;transform:translate(-45%,-89%);
+  width:var(--cat-width);z-index:2;display:block;
+}
+.mousse{width:100%;height:auto;overflow:visible}
+.tail{transform-origin:113px 142px;animation:sway 6s ease-in-out infinite}
+.cat-head{transform-origin:63px 80px;transition:transform .3s ease}
+.eyes{transform-origin:57px 53px;animation:blink 5s infinite}
+.closed{opacity:0}
+.love{position:absolute;opacity:0;width:17%;left:28%;top:2%;pointer-events:none}
+.love svg{width:100%;height:auto;fill:#ba452e;stroke:#fff1c8;stroke-width:1.4}
+#cat.petted .cat-head{transform:translate(-2px,5px) rotate(13deg)}
+.petted .closed{opacity:1}
+.petted .eyes{opacity:0}
+.petted .tail{animation-duration:1s}
+.petted .love{animation:affection 1.55s ease-out both}
+@keyframes blink{0%,53%,56%,81%,84%,100%{transform:scaleY(1)}54.5%,82.5%{transform:scaleY(.04)}}
+@keyframes sway{0%,50%,100%{transform:rotate(0)}22%{transform:rotate(-9deg)}74%{transform:rotate(-4deg)}}
+@keyframes affection{0%{opacity:0;transform:scale(.3)}14%,70%{opacity:1}28%{transform:translateY(-125%) scale(1.2) rotate(-8deg)}100%{opacity:0;transform:translate(65%,-235%) rotate(9deg)}}
+#pool,#garden{position:absolute;left:0;top:var(--water-y);width:70%;bottom:0}
+#pool{clip-path:polygon(0 0,100% 0,100% 100%,23% 100%,17% 69%,5% 57%,0 34%)}
+#garden{isolation:isolate}
+#garden[data-removing=true]{z-index:1}
+#garden[data-removing=true] .plant{pointer-events:auto;cursor:pointer}
+#garden,#target{pointer-events:none}
+#pool:focus-visible{outline:0;box-shadow:none}
+#pool:focus-visible #target{position:absolute;left:50%;top:45%;width:46px;height:26px;transform:translate(-50%,-50%);border-radius:50%;border:2px dashed #fffde0;box-shadow:0 0 0 1px #182f22,inset 0 0 0 1px #182f22}
+#pool:focus-visible #target:after{content:"";position:absolute;inset:40% 45%;background:#fff;border-radius:50%;box-shadow:0 0 0 1px var(--ink)}
+#light i{position:absolute;background:#fffbd1;border-radius:50%;box-shadow:0 0 7px 2px #fff4bd9c;animation:drift 9s linear infinite;opacity:0}
+#light .glint{height:1.5px;width:1.6vw;animation:glow 6s ease infinite;background:#fffde6}
+#ripples i{position:absolute;width:clamp(110px,13vw,240px);aspect-ratio:5.6;border:1.5px solid #fffef2;border-radius:50%;animation:ripple 2.6s ease-out both;box-shadow:0 2px 1px #173a2d4d}
+@keyframes drift{0%{transform:translate(0,0)}30%,67%{opacity:.9}100%{transform:translate(-5vw,-7vh)}}
+@keyframes glow{0%,100%,30%{opacity:0;transform:scaleX(.2)}55%{opacity:.9;transform:translateX(6px)}}
+@keyframes ripple{from{transform:translate(-50%,-50%) scale(.09);opacity:1}to{transform:translate(-50%,-50%) scale(1.15);opacity:0}}
+.page{top:12%;width:min(26vw,480px)}
+.back,#free{font-size:.92em;min-height:42px}
+.back svg{width:.95em}
+.page h2{font-size:min(4.25vw,8.5vh);margin:3vh 0 2vh;letter-spacing:-.05em}
+.instruction{font-size:1.03em;max-width:23em;text-wrap:pretty}
+.seeds{display:flex;gap:2%;margin-top:2.6vh}
+.seeds button{flex-direction:column;justify-content:end;gap:0;flex:1;background:#fff9eb96;border:1px solid #606d3e61;padding:.3em .1em .5em;font-size:.84em}
+.seeds button[aria-pressed=true],#erase[aria-pressed=true]{border-color:#415a2d;box-shadow:inset 0 0 0 1px #415a2d;background:#e8edcebd}
+.botanical{display:block;width:100%;height:auto;overflow:visible}
+.seeds svg{width:100%;max-height:min(7.5vh,5vw)}
+.controls{display:flex;gap:.65em;margin-top:2.5vh}
+.controls button{font-size:.9em;padding:.65em .98em;min-height:42px;background:#fffaede0;border:1px solid #324a30;transition:background .15s,color .15s}
+.controls .fill{background:#283f2e;color:#fffbed}
+.controls svg{width:1.15em;height:1.15em}
+#gardenTip{margin-top:1.5vh;font-size:.88em}
+#free{text-decoration:underline;text-underline-offset:.2em;margin-top:1vh}
+.plant{position:absolute;width:clamp(62px,7vw,155px);transform:translate(-50%,-79%) scale(var(--size));transform-origin:50% 80%;filter:drop-shadow(0 3px 1px #182e2440)}
+.plant.new svg{transform-origin:center 83%;animation:grow .48s ease-out}
+@keyframes grow{from{opacity:0;transform:scale(.2)}80%{transform:scale(1.04)}}
+#keys{position:absolute;inset:0;pointer-events:none}
+.key{position:absolute;pointer-events:auto;left:var(--x);top:var(--y);width:min(10.4vw,19vh);aspect-ratio:1.75;transform:translate(-50%,-50%);color:#fffce6;text-shadow:0 1px 5px #213423;font:400 clamp(22px,2.1vw,48px)/1 var(--serif)}
+.pad{position:absolute;width:100%;height:100%;z-index:-1;overflow:visible;filter:drop-shadow(0 4px 2px #21362452)}
+.key:focus-visible{border-radius:50%}
+.key.shine,.key:hover{color:var(--ink);text-shadow:none}
+.key.shine .pad,.key:hover .pad{filter:brightness(1.45) saturate(.8) drop-shadow(0 0 8px #f4ffc369)}
+.key.shine .pad{filter:brightness(2) drop-shadow(0 0 14px #fffdb7)}
+.key.shine:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fffadb;animation:ripple-key .7s ease-out forwards}
+@keyframes ripple-key{to{transform:scale(1.5);opacity:0}}
+#message{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);padding:.55rem 1rem;background:var(--paper);pointer-events:none;z-index:7;color:var(--ink);text-align:center;font-size:.88em}
+#message:empty{display:none}
+dialog{background:linear-gradient(#fff9ebeb,#fcf7e9f5),url(assets/saule.png) 2% 5%/450% auto;color:var(--ink);border:0;box-shadow:0 14px 80px #10291942;padding:clamp(28px,4.2vw,70px);width:min(91%,610px);max-height:88dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#15271970;backdrop-filter:blur(4px)}
+.dismiss{position:absolute;right:13px;top:13px;width:42px;height:42px}
+.dismiss svg{width:23px}
+dialog h2{font-size:clamp(34px,3.2vw,56px);line-height:1;letter-spacing:-.04em;margin-bottom:.45em}
+dialog p{margin-block:1em;font-size:.96em;line-height:1.6}
+#guide .keyboard{font-size:.85em;border-top:var(--hair);padding-top:1em;margin-bottom:0}
+.book-name{display:flex;align-items:center;gap:.65em;font:1.4em var(--serif);border-bottom:var(--hair);padding-bottom:.65em}
+.book-name svg{width:1.15em;height:1.15em}
+#category{display:block;margin:2.3em 0 1em;color:var(--olive);text-transform:uppercase;letter-spacing:.15em;font-size:.73em;font-weight:600}
+#story{font:400 clamp(21px,1.6vw,27px)/1.35 var(--serif);margin-bottom:.75em}
+#source{font-size:.82em;display:inline-block;text-underline-offset:3px}
+#journal .controls{margin-top:2em}
+#guide footer,.legal footer{display:flex;gap:1.6em;margin-top:1.2rem;font-size:.88rem;text-underline-offset:3px}
+.legal{background:#fffaef}
+.legal main{max-width:740px;padding:clamp(28px,6vw,80px) 25px;margin:auto}
+.legal h1{font-size:clamp(38px,6vw,68px);white-space:normal;margin:.6em 0;line-height:1;text-align:left}
+.legal h2{font-size:clamp(28px,3vw,34px);line-height:1.15;margin:1.15em 0 .4em}
+.legal p{line-height:1.65}
+.legal footer{border-top:var(--hair);padding-top:1em}
+.legal a{text-underline-offset:3px}
+@media(max-aspect-ratio: 13/10){
+  #scene{--edge:5.2vw;--tray:28vw}
+  .scenery{width:117%}
+  #pool,#garden{width:81.8%}
+  #cat{left:91%;--cat-width:13.6vw}
+  .intro{top:17%}
+  h1{font-size:8.4vw}
+  nav{width:100%}
+  nav button{font-size:2.66vw;height:6.7vh}
+  .ornament svg{width:6.9vw}
+  .page{width:31vw}
+  .page h2{font-size:5.1vw}
+  .controls{flex-wrap:wrap}
+  #scene:not([data-view=home]) .mist{background:radial-gradient(ellipse 47% 51% at 6% 35%,#fff9ebc2 48%,transparent 89%)}
+}
+@media(max-aspect-ratio:9/10){
+  #scene{--tray:min(65vw,31vh);--edge:8vw;--water-y:71%}
+  .scenery{width:100%}
+  .utilities{right:5.2%;top:max(2.6vh,env(safe-area-inset-top));gap:8px}
+  .round{width:39px;background:#fffbeeeb}
+  .intro{top:7.6%;width:var(--tray)}
+  h1{font-size:min(16vw,8.1vh)}
+  .ornament{margin:1.35vh auto .45vh;width:85%}
+  .ornament svg{width:min(11vw,5.1vh)}
+  nav{width:92%}
+  nav button{font-size:min(5.8vw,2.88vh);height:5.2vh;min-height:37px;padding-inline:.15em;gap:.58em}
+  .mist{background:none}
+  #scene:not([data-view=home]) .mist{background:radial-gradient(ellipse 80% 34% at 27% 26%,#fff9e98f,transparent 94%)}
+  #cat{left:76%;top:78.1%;--cat-width:min(26vw,14vh)}
+  .page{top:max(2.6vh,env(safe-area-inset-top));width:min(83vw,48vh)}
+  .page h2{font-size:min(11.5vw,6.6vh);margin:1.65vh 0 1.35vh}
+  .instruction{font-size:min(4.2vw,2.2vh);line-height:1.42;max-width:27em}
+  .seeds{margin-top:1.65vh;width:min(78vw,40vh)}
+  .seeds svg{max-height:6.3vh}
+  .seeds button{padding:0 0 .4em;font-size:min(3.55vw,1.85vh)}
+  .controls{margin-top:1.6vh;gap:.5em}
+  .controls button{font-size:.88em;padding:.45em .78em}
+  #gardenTip{margin-top:.85vh;text-wrap:balance;font-size:min(3.55vw,1.95vh)}
+  #pool,#garden{width:100%}
+  #pool{clip-path:polygon(0 0,54% 0,54% 30%,100% 50%,100% 100%,0 100%)}
+  .plant{width:min(16vw,9.5vh)}
+  .key{left:var(--mx);top:var(--my);width:19vw;min-height:44px;font-size:min(5.25vw,3vh)}
+  #message{width:max-content;max-width:90%}
+  dialog{padding:32px 26px}
+}
+@media(max-aspect-ratio:9/10) and (min-aspect-ratio:3/5){
+  #scene{--edge:9vw;--tray:33.5vh}
+  .intro{top:5%}
+  h1{font-size:8.6vh}
+  nav button{height:5.15vh;font-size:3vh}
+  .ornament{margin-top:1.1vh}
+}
+@media(min-aspect-ratio:9/10) and (max-height:620px){
+  #scene{--edge:5.5vw;--tray:27vw}
+  .intro{top:6.6%}
+  h1{font-size:min(8vw,13.3vh)}
+  .ornament{margin:2.35vh auto 1vh;width:79%}
+  nav{width:87%}
+  nav button{font-size:min(2.7vw,4.7vh);height:8.8vh;min-height:30px}
+  .page{top:2%;width:30vw}
+  .page h2{margin:.5vh 0 1vh;font-size:8vh}
+  .back{min-height:32px}
+  .instruction,.controls button,#gardenTip,.seeds button,#free{font-size:clamp(12px,3.1vh,15px)}
+  .instruction{line-height:1.3}
+  .seeds,.controls,#gardenTip{margin-top:1.35vh}
+  .seeds button{padding:0 0 .2em}
+  .controls button{min-height:30px;padding:.3em .55em}
+  #scene:not([data-view=home]) .mist{background:radial-gradient(ellipse 47% 48% at 6% 36%,#fff9ebd9 48%,transparent 90%)}
+}
+@media(max-aspect-ratio:9/10) and (max-height:740px){
+  .intro{top:6.2%}
+  h1{font-size:7.8vh}
+  .ornament{margin:1vh auto .2vh}
+  nav button{min-height:33px}
+  .page h2{margin:.5vh 0 1vh}
+  .seeds{margin-top:1.2vh}
+  .page .controls button{min-height:35px}
+  .page .controls{margin-top:1.25vh}
+  #gardenTip{width:fit-content;background:#fffae9ce;padding:.2em .45em}
+  #gardenTip:empty{display:none}
+}
+@media(min-aspect-ratio:9/10) and (max-width:740px){
+  #scene{--tray:30vw}
+  .page{width:35vw}
+  .controls button{padding-inline:.6em}
+  .seeds button{font-size:clamp(10px,1.9vw,13px)}
+  .page .instruction,#gardenTip{font-size:clamp(12px,2.1vw,15px)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  #light{display:none}
+  .petted .love{opacity:1;transform:translateY(-100%)}
+  #ripples i{transform:translate(-50%,-50%) scale(.55);opacity:.85}
+}
