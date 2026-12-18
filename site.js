@@ -162,7 +162,7 @@ function article(id,index){
 function contact(){
   main.innerHTML='<section class="wrap page contact">'+tag('VexLab')+'<h1>Contact</h1>'+
     [['vex','louka.vex@gmail.com'],['mizuro','liogan.vexlab@gmail.com']].map(([n,address])=>'<div class="address"><span>'+n+'</span><a href="mailto:'+address+'">'+address+' '+diagonal+'</a><button aria-label="Copier l’adresse de '+n+'" data-copy="'+address+'">'+icon('copy')+'</button></div>').join('')+
-    '<div id="copied" role="status"></div><a class="arrow" href="https://github.com/vexlab-off">'+icon('github')+' VexLab sur GitHub '+diagonal+'</a></section>';
+    '<div id="copied" role="status"></div><a class="arrow" href="https://github.com/vex-off">'+icon('github')+' VexLab sur GitHub '+diagonal+'</a></section>';
   document.querySelectorAll('[data-copy]').forEach(btn=>btn.onclick=async()=>{
     try{await navigator.clipboard.writeText(btn.dataset.copy);$('#copied').textContent='Adresse copiée.'}
     catch{const selection=getSelection();selection.selectAllChildren(btn.previousElementSibling);$('#copied').textContent='Adresse sélectionnée. Utilise la commande Copier.'}
